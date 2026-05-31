@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 ## \# Narrative Coherence Scorer
 
 ## 
@@ -134,3 +135,7 @@ docker-compose up
 
 \- Training: 2 epochs, batch size 16, lr 2e-5
 
+=======
+# narrative-coherence-scorer
+Fine-tuned DistilBERT NLP model that scores logical coherence of short stories
+>>>>>>> 9fe9426a306ef71c49d3bb7b713b707b0c67e48a
