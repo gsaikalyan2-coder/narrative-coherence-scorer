@@ -1,0 +1,21 @@
+# Model weights — on HF Hub
+checkpoints/
+*.pt
+*.bin
+
+# Secrets
+.env
+.env.production
+
+# Python
+__pycache__/
+*.pyc
+*.pkl
+
+# Data
+data/raw/
+data/processed/*.json
+
+# Node
+node_modules/
+frontend/build/

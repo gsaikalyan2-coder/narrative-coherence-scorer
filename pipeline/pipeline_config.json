@@ -1,0 +1,60 @@
+{
+  "model": {
+    "architecture": "DistilBertForSequenceClassification",
+    "base_model": "distilbert-base-uncased",
+    "num_labels": 2,
+    "frozen_layers": 2,
+    "max_length": 96,
+    "label_map": {
+      "0": "Incoherent",
+      "1": "Coherent"
+    }
+  },
+  "training": {
+    "epochs": 2,
+    "batch_size": 16,
+    "lr": 2e-05,
+    "train_size": 5000,
+    "optimizer": "AdamW",
+    "val_acc": 0.815,
+    "val_f1": 0.8138
+  },
+  "evaluation": {
+    "test_acc": 0.835,
+    "test_f1": 0.8346,
+    "by_corruption": {
+      "shuffle": 0.8224,
+      "entity_swap": 0.8224,
+      "random_insert": 0.6977
+    }
+  },
+  "dataset": {
+    "source": "ROCStories Winter2017 + Spring2016",
+    "total_stories": 98155,
+    "corruption_strategies": [
+      "shuffle",
+      "entity_swap",
+      "random_insert"
+    ]
+  },
+  "api": {
+    "framework": "FastAPI",
+    "port": 8000,
+    "endpoints": [
+      "/",
+      "/health",
+      "/docs",
+      "/examples",
+      "/score",
+      "/batch"
+    ]
+  },
+  "deployment": {
+    "model_hub": "huggingface.co/YOUR_USERNAME/ncs-model",
+    "backend_space": "huggingface.co/spaces/YOUR_USERNAME/ncs-api",
+    "frontend_space": "huggingface.co/spaces/YOUR_USERNAME/ncs-app",
+    "backend_sdk": "Docker",
+    "frontend_sdk": "Static",
+    "hf_port": 7860
+  }
+}
